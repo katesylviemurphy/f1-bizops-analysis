@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Commercial Operations | Executive Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0A0A0A;
+            --bg-secondary: #151515;
+            --bg-card: #1A1A1A;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0A0A0;
+            --accent: #E10600;
+            --accent-glow: rgba(225, 6, 0, 0.15);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(225, 6, 0, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(225, 6, 0, 0.02) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 80px 60px 120px;
+        }
+
+        .header {
+            margin-bottom: 100px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 60px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .date {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 600;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            font-weight: 300;
+            max-width: 800px;
+        }
+
+        .revenue-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 120px;
+        }
+
+        .summary-card {
+            padding: 0;
+        }
+
+        .summary-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .summary-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 600;
+            line-height: 1;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .summary-detail {
+            font-size: 15px;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .revenue-streams {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stream-bubble {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stream-bubble:hover {
+            border-color: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .stream-header {
+            padding: 48px 60px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .stream-header:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .stream-title-section {
+            flex: 1;
+        }
+
+        .stream-number {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        .stream-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .stream-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .stream-metrics {
+            text-align: right;
+            margin-right: 40px;
+        }
+
+        .stream-revenue {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 600;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stream-percentage {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .expand-indicator {
+            width: 60px;
+            height: 60px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .stream-bubble.expanded .expand-indicator {
+            transform: rotate(180deg);
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .stream-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stream-bubble.expanded .stream-content {
+            max-height: 3000px;
+        }
+
+        .stream-inner {
+            padding: 0 60px 60px;
+            border-top: 1px solid var(--border);
+        }
+
+        .content-section {
+            margin-top: 48px;
+        }
+
+        .content-section:first-child {
+            margin-top: 48px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 32px;
+            color: var(--text-primary);
+        }
+
+        .territory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+
+        .territory-card {
+            background: var(--bg-secondary);
+            padding: 32px;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+        }
+
+        .territory-name {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .territory-items {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .territory-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .territory-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .item-label {
+            font-size: 15px;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .item-value {
+            font-size: 16px;
+            color: var(--text-primary);
+            font-weight: 400;
+        }
+
+        .highlight-box {
+            background: var(--accent-glow);
+            border: 1px solid rgba(225, 6, 0, 0.2);
+            padding: 32px;
+            margin: 48px 0;
+            border-radius: 2px;
+        }
+
+        .highlight-title {
+            font-size: 16px;
+            color: var(--accent);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+        }
+
+        .highlight-text {
+            font-size: 18px;
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .partner-card {
+            background: var(--bg-secondary);
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .partner-name {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .partner-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .partner-detail {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .list-simple {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .list-item {
+            padding: 24px 32px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .list-item-title {
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--text-primary);
+        }
+
+        .list-item-detail {
+            font-size: 15px;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .source-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            margin-left: 6px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 11px;
+            opacity: 0.5;
+            transition: opacity 0.2s ease, color 0.2s ease;
+            vertical-align: middle;
+            position: relative;
+            top: -1px;
+        }
+
+        .source-link:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        .source-link::before {
+            content: "ⓘ";
+            font-style: normal;
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                padding: 60px 40px 80px;
+            }
+
+            h1 {
+                font-size: 56px;
+            }
+
+            .revenue-summary {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 32px;
+            }
+
+            .stream-title {
+                font-size: 36px;
+            }
+
+            .stream-revenue {
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 24px 60px;
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+
+            .subtitle {
+                font-size: 18px;
+            }
+
+            .revenue-summary {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .summary-value {
+                font-size: 44px;
+            }
+
+            .stream-header {
+                padding: 32px 24px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 24px;
+            }
+
+            .stream-metrics {
+                text-align: left;
+                margin-right: 0;
+                width: 100%;
+            }
+
+            .expand-indicator {
+                position: absolute;
+                top: 32px;
+                right: 24px;
+            }
+
+            .stream-inner {
+                padding: 0 24px 40px;
+            }
+
+            .territory-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .header {
+            animation-delay: 0.1s;
+        }
+
+        .revenue-summary {
+            animation-delay: 0.2s;
+        }
+
+        .stream-bubble:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+
+        .stream-bubble:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .stream-bubble:nth-child(3) {
+            animation-delay: 0.5s;
+        }
+
+        .stream-bubble:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+
+        .stream-bubble:nth-child(5) {
+            animation-delay: 0.7s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header fade-in">
+            <div class="header-top">
+                <div class="logo">Formula 1</div>
+                <div class="date">FY 2024</div>
+            </div>
+            <h1>Commercial Operations</h1>
+            <p class="subtitle">Global revenue performance across five core business streams</p>
+        </header>
+
+        <div class="revenue-summary fade-in">
+            <div class="summary-card">
+                <div class="summary-label">Total Revenue</div>
+                <div class="summary-value">$3.65B<a href="https://www.libertymedia.com/investors/news-events/press-releases/detail/557/liberty-media-corporation-reports-fourth-quarter-and-year" target="_blank" class="source-link" title="Liberty Media Q4 2024 Earnings"></a></div>
+                <div class="summary-detail">Full year 2024</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-label">Media Rights</div>
+                <div class="summary-value">32.8%<a href="https://www.libertymedia.com/investors/news-events/press-releases/detail/557/liberty-media-corporation-reports-fourth-quarter-and-year" target="_blank" class="source-link" title="Liberty Media Q4 2024 Earnings"></a></div>
+                <div class="summary-detail">~$1.2B</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-label">Race Promotion</div>
+                <div class="summary-value">29.3%<a href="https://www.libertymedia.com/investors/news-events/press-releases/detail/557/liberty-media-corporation-reports-fourth-quarter-and-year" target="_blank" class="source-link" title="Liberty Media Q4 2024 Earnings"></a></div>
+                <div class="summary-detail">~$1.07B</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-label">Global Reach</div>
+                <div class="summary-value">827M<a href="https://www.grandprixnews.com/news/f1-fanbase-soars-to-827m-with-us-growth-leading-charge/" target="_blank" class="source-link" title="F1 Fanbase 2025 Data"></a></div>
+                <div class="summary-detail">Fanbase worldwide</div>
+            </div>
+        </div>
+
+        <div class="revenue-streams">
+            <!-- Stream 1: Race Hosting -->
+            <div class="stream-bubble fade-in" onclick="toggleStream(this)">
+                <div class="stream-header">
+                    <div class="stream-title-section">
+                        <div class="stream-number">01</div>
+                        <h2 class="stream-title">Race Hosting Fees</h2>
+                        <p class="stream-subtitle">Cities & countries pay to host races</p>
+                    </div>
+                    <div class="stream-metrics">
+                        <div class="stream-revenue">$1.07B<a href="https://www.libertymedia.com/investors/news-events/press-releases/detail/557/liberty-media-corporation-reports-fourth-quarter-and-year" target="_blank" class="source-link" title="Liberty Media Q4 2024 Earnings"></a></div>
+                        <div class="stream-percentage">29.3% of revenue</div>
+                    </div>
+                    <div class="expand-indicator">+</div>
+                </div>
+                <div class="stream-content">
+                    <div class="stream-inner">
+                        <div class="highlight-box">
+                            <div class="highlight-title">Strategic Context</div>
+                            <div class="highlight-text">Cities and countries pay F1 to secure calendar placement. These fees are driven by tourism impact, global TV exposure, and national prestige. Government-backed races typically command premium pricing.</div>
+                        </div>
+
+                        <div class="content-section">
+                            <h3 class="section-title">Premium Revenue Circuits</h3>
+                            <div class="territory-grid">
+                                <div class="territory-card">
+                                    <div class="territory-name">Middle East</div>
+                                    <div class="territory-items">
+                                        <div class="territory-item">
+                                            <span class="item-label">Azerbaijan (Baku)<a href="https://www.statista.com/statistics/1360331/formula-1-hosting-fees/" target="_blank" class="source-link" title="Statista F1 Hosting Fees 2023"></a></span>
+                                            <span class="item-value">$57M</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Qatar<a href="https://racingnews365.com/how-much-each-circuit-on-the-calendar-pays-to-formula-1" target="_blank" class="source-link" title="RacingNews365 Circuit Fees"></a></span>
+                                            <span class="item-value">~$55M</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Saudi Arabia<a href="https://racingnews365.com/how-much-each-circuit-on-the-calendar-pays-to-formula-1" target="_blank" class="source-link" title="RacingNews365 Circuit Fees"></a></span>
+                                            <span class="item-value">~$55M</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Abu Dhabi<a href="https://www.total-motorsport.com/cost-to-host-f1-race/" target="_blank" class="source-link" title="Total Motorsport Hosting Fees"></a></span>
+                                            <span class="item-value">$30–40M</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Bahrain<a href="https://www.total-motorsport.com/cost-to-host-f1-race/" target="_blank" class="source-link" title="Total Motorsport Hosting Fees"></a></span>
+                                            <span class="item-value">$30–40M</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="territory-card">
+                                    <div class="territory-name">Americas</div>
+                                    <div class="territory-items">
+                                        <div class="territory-item">
+                                            <span class="item-label">Australia<a href="https://speedcafe.com/formula-1-hosting-fees-2023/" target="_blank" class="source-link" title="Speedcafe F1 Hosting Fees"></a></span>
+                                            <span class="item-value">~$37M</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Singapore<a href="https://speedcafe.com/formula-1-hosting-fees-2023/" target="_blank" class="source-link" title="Speedcafe F1 Hosting Fees"></a></span>
+                                            <span class="item-value">~$35M</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Austin (COTA)<a href="https://racingnews365.com/how-much-each-circuit-on-the-calendar-pays-to-formula-1" target="_blank" class="source-link" title="RacingNews365 Circuit Fees"></a></span>
+                                            <span class="item-value">~$30M</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Miami<a href="https://www.total-motorsport.com/cost-to-host-f1-race/" target="_blank" class="source-link" title="Total Motorsport Hosting Fees"></a></span>
+                                            <span class="item-value">~$30M</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Montreal (Canada)<a href="https://www.total-motorsport.com/cost-to-host-f1-race/" target="_blank" class="source-link" title="Total Motorsport Hosting Fees"></a></span>
+                                            <span class="item-value">~$30M</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="territory-card">
+                                    <div class="territory-name">Europe (Legacy)</div>
+                                    <div class="territory-items">
+                                        <div class="territory-item">
+                                            <span class="item-label">Monaco<a href="https://www.statista.com/statistics/1360331/formula-1-hosting-fees/" target="_blank" class="source-link" title="Statista F1 Hosting Fees 2023"></a></span>
+                                            <span class="item-value">~$30M</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Silverstone (UK)<a href="https://racingnews365.com/how-much-each-circuit-on-the-calendar-pays-to-formula-1" target="_blank" class="source-link" title="RacingNews365 Circuit Fees"></a></span>
+                                            <span class="item-value">$20–30M</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Monza (Italy)<a href="https://racingnews365.com/how-much-each-circuit-on-the-calendar-pays-to-formula-1" target="_blank" class="source-link" title="RacingNews365 Circuit Fees"></a></span>
+                                            <span class="item-value">$20–30M</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Spa (Belgium)<a href="https://racingnews365.com/how-much-each-circuit-on-the-calendar-pays-to-formula-1" target="_blank" class="source-link" title="RacingNews365 Circuit Fees"></a></span>
+                                            <span class="item-value">$20–30M</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <h3 class="section-title">Direct Ownership Model</h3>
+                            <div class="list-simple">
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">Las Vegas Grand Prix<a href="https://www.libertymedia.com/investors/news-events/press-releases/detail/557/liberty-media-corporation-reports-fourth-quarter-and-year" target="_blank" class="source-link" title="Liberty Media Q4 2024 Earnings"></a></div>
+                                        <div class="list-item-detail">F1-owned and operated · No traditional hosting fee · F1 retains ticket revenue and premium experiences</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <div class="highlight-box">
+                                <div class="highlight-title">Commercial Note</div>
+                                <div class="highlight-text">Most contracts include 5% annual escalators. Government-backed Middle Eastern races represent the highest revenue concentration per event.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stream 2: Media Rights -->
+            <div class="stream-bubble fade-in" onclick="toggleStream(this)">
+                <div class="stream-header">
+                    <div class="stream-title-section">
+                        <div class="stream-number">02</div>
+                        <h2 class="stream-title">Media Rights</h2>
+                        <p class="stream-subtitle">TV & streaming rights sold by territory</p>
+                    </div>
+                    <div class="stream-metrics">
+                        <div class="stream-revenue">$1.2B<a href="https://www.libertymedia.com/investors/news-events/press-releases/detail/557/liberty-media-corporation-reports-fourth-quarter-and-year" target="_blank" class="source-link" title="Liberty Media Q4 2024 Earnings"></a></div>
+                        <div class="stream-percentage">32.8% of revenue</div>
+                    </div>
+                    <div class="expand-indicator">+</div>
+                </div>
+                <div class="stream-content">
+                    <div class="stream-inner">
+                        <div class="highlight-box">
+                            <div class="highlight-title">Strategic Context</div>
+                            <div class="highlight-text">Recurring, predictable revenue from broadcasting rights sold country-by-country. F1 monetizes viewership regardless of physical attendance, with growth driven by F1 TV subscriptions and renegotiated deals in high-growth markets.</div>
+                        </div>
+
+                        <div class="content-section">
+                            <h3 class="section-title">Americas Broadcasting</h3>
+                            <div class="territory-grid">
+                                <div class="territory-card">
+                                    <div class="territory-name">United States</div>
+                                    <div class="territory-items">
+                                        <div class="territory-item">
+                                            <span class="item-label">Current: ESPN<a href="https://www.spglobal.com/market-intelligence/en/news-insights/research/formula-one-revenue-up-in-2024-as-focus-shifts-to-us-rights-renewal" target="_blank" class="source-link" title="S&P Global F1 Media Rights Analysis"></a></span>
+                                            <span class="item-value">~$90M/yr</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Rumored: Apple<a href="https://rtrsports.com/en/blog/dhl-f1-a-longstanding-partnership/" target="_blank" class="source-link" title="RTR Sports Apple TV Deal Report"></a></span>
+                                            <span class="item-value">~$150M/yr</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Avg viewership growth<a href="https://www.spglobal.com/market-intelligence/en/news-insights/research/formula-one-revenue-up-in-2024-as-focus-shifts-to-us-rights-renewal" target="_blank" class="source-link" title="S&P Global Viewership Data"></a></span>
+                                            <span class="item-value">500K → 1.1M</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="territory-card">
+                                    <div class="territory-name">Canada & Latin America</div>
+                                    <div class="territory-items">
+                                        <div class="territory-item">
+                                            <span class="item-label">Canada: Bell Media (TSN)</span>
+                                            <span class="item-value">Active</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Brazil: Globo</span>
+                                            <span class="item-value">2026 start</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Latin America: Fox Sports</span>
+                                            <span class="item-value">Regional</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <h3 class="section-title">EMEA Broadcasting</h3>
+                            <div class="territory-grid">
+                                <div class="territory-card">
+                                    <div class="territory-name">United Kingdom & Ireland</div>
+                                    <div class="territory-items">
+                                        <div class="territory-item">
+                                            <span class="item-label">Sky Sports F1</span>
+                                            <span class="item-value">Through 2029</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Channel 4 (highlights)</span>
+                                            <span class="item-value">Sub-license</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="territory-card">
+                                    <div class="territory-name">Continental Europe</div>
+                                    <div class="territory-items">
+                                        <div class="territory-item">
+                                            <span class="item-label">Germany: Sky + local</span>
+                                            <span class="item-value">Multi-year</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Spain: Movistar + DAZN</span>
+                                            <span class="item-value">Active</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Netherlands: Viaplay</span>
+                                            <span class="item-value">Active</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">France: Local + F1 TV</span>
+                                            <span class="item-value">Active</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="territory-card">
+                                    <div class="territory-name">Middle East</div>
+                                    <div class="territory-items">
+                                        <div class="territory-item">
+                                            <span class="item-label">beIN Sports</span>
+                                            <span class="item-value">Regional</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <h3 class="section-title">Asia-Pacific Broadcasting</h3>
+                            <div class="territory-grid">
+                                <div class="territory-card">
+                                    <div class="territory-name">East Asia</div>
+                                    <div class="territory-items">
+                                        <div class="territory-item">
+                                            <span class="item-label">Japan: Disney / Fuji / DAZN</span>
+                                            <span class="item-value">Active</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">China: Regional</span>
+                                            <span class="item-value">Active</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="territory-card">
+                                    <div class="territory-name">Southeast Asia</div>
+                                    <div class="territory-items">
+                                        <div class="territory-item">
+                                            <span class="item-label">Singapore: Singtel</span>
+                                            <span class="item-value">Active</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Thailand: TrueVisions</span>
+                                            <span class="item-value">Active</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Indonesia: Emtek</span>
+                                            <span class="item-value">Active</span>
+                                        </div>
+                                        <div class="territory-item">
+                                            <span class="item-label">Malaysia: Astro</span>
+                                            <span class="item-value">Active</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="territory-card">
+                                    <div class="territory-name">Oceania</div>
+                                    <div class="territory-items">
+                                        <div class="territory-item">
+                                            <span class="item-label">Australia: Fox Sports + Kayo</span>
+                                            <span class="item-value">Active</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="territory-card">
+                                    <div class="territory-name">South Asia</div>
+                                    <div class="territory-items">
+                                        <div class="territory-item">
+                                            <span class="item-label">India: Star Sports</span>
+                                            <span class="item-value">Active</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <h3 class="section-title">F1 TV (Direct-to-Consumer)</h3>
+                            <div class="list-simple">
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">F1 TV Subscriptions<a href="https://www.blackbookmotorsport.com/news/f1-revenue-q4-2024-liberty-media-motogp-february-2025/" target="_blank" class="source-link" title="BlackBook Motorsport F1 TV Growth"></a></div>
+                                        <div class="list-item-detail">15% growth in 2024 · Largest market: United States · Premium tier launching 2025</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <div class="highlight-box">
+                                <div class="highlight-title">Growth Opportunity</div>
+                                <div class="highlight-text">US media rights currently represent only 8% of total media income<a href="https://www.spglobal.com/market-intelligence/en/news-insights/research/formula-one-revenue-up-in-2024-as-focus-shifts-to-us-rights-renewal" target="_blank" class="source-link" title="S&P Global Media Rights Analysis"></a> despite massive audience growth (500K → 1.1M avg viewership). Next deal expected to significantly close this gap.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stream 3: Sponsorship -->
+            <div class="stream-bubble fade-in" onclick="toggleStream(this)">
+                <div class="stream-header">
+                    <div class="stream-title-section">
+                        <div class="stream-number">03</div>
+                        <h2 class="stream-title">Global Sponsorship</h2>
+                        <p class="stream-subtitle">Brands paying for championship association</p>
+                    </div>
+                    <div class="stream-metrics">
+                        <div class="stream-revenue">$680M<a href="https://www.libertymedia.com/investors/news-events/press-releases/detail/557/liberty-media-corporation-reports-fourth-quarter-and-year" target="_blank" class="source-link" title="Liberty Media Q4 2024 Earnings"></a></div>
+                        <div class="stream-percentage">18.6% of revenue</div>
+                    </div>
+                    <div class="expand-indicator">+</div>
+                </div>
+                <div class="stream-content">
+                    <div class="stream-inner">
+                        <div class="highlight-box">
+                            <div class="highlight-title">Strategic Context</div>
+                            <div class="highlight-text">Global partners pay F1 directly (not teams) for championship-level brand association. These deals provide trackside presence, naming rights, VIP access, and alignment with F1's premium brand positioning across speed, luxury, and innovation.</div>
+                        </div>
+
+                        <div class="content-section">
+                            <h3 class="section-title">Premier Global Partners</h3>
+                            <div class="partners-grid">
+                                <div class="partner-card">
+                                    <div class="partner-name">DHL<a href="https://www.blackbookmotorsport.com/news/f1-dhl-sponsorship-extension/" target="_blank" class="source-link" title="BlackBook Motorsport DHL Deal"></a></div>
+                                    <div class="partner-value">$40M/yr</div>
+                                    <div class="partner-detail">Logistics & branding partner (extended)</div>
+                                </div>
+
+                                <div class="partner-card">
+                                    <div class="partner-name">Crypto.com<a href="https://www.sportcal.com/news/f1-renews-crypto-com-partnership-through-2030/" target="_blank" class="source-link" title="Sportcal Crypto.com Deal"></a></div>
+                                    <div class="partner-value">$20M/yr</div>
+                                    <div class="partner-detail">Extended through 2030</div>
+                                </div>
+
+                                <div class="partner-card">
+                                    <div class="partner-name">Rolex</div>
+                                    <div class="partner-value">Premium</div>
+                                    <div class="partner-detail">Timing & prestige partner</div>
+                                </div>
+
+                                <div class="partner-card">
+                                    <div class="partner-name">Heineken</div>
+                                    <div class="partner-value">Premium</div>
+                                    <div class="partner-detail">Race titles & branding</div>
+                                </div>
+
+                                <div class="partner-card">
+                                    <div class="partner-name">Aramco</div>
+                                    <div class="partner-value">Premium</div>
+                                    <div class="partner-detail">Title & sustainability partner</div>
+                                </div>
+
+                                <div class="partner-card">
+                                    <div class="partner-name">AWS</div>
+                                    <div class="partner-value">Premium</div>
+                                    <div class="partner-detail">Race data & analytics</div>
+                                </div>
+
+                                <div class="partner-card">
+                                    <div class="partner-name">Pirelli</div>
+                                    <div class="partner-value">Premium</div>
+                                    <div class="partner-detail">Exclusive tire supplier</div>
+                                </div>
+
+                                <div class="partner-card">
+                                    <div class="partner-name">LVMH</div>
+                                    <div class="partner-value">Premium</div>
+                                    <div class="partner-detail">10-year partnership (started 2025)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <h3 class="section-title">Partnership Benefits</h3>
+                            <div class="list-simple">
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">Trackside & Broadcast Presence</div>
+                                        <div class="list-item-detail">Logo placement on track walls, TV graphics, and digital platforms</div>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">Race Naming Rights</div>
+                                        <div class="list-item-detail">Official race titles (e.g., "Rolex Formula 1 Grand Prix")</div>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">VIP Hospitality Access</div>
+                                        <div class="list-item-detail">Exclusive client entertainment and executive networking</div>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">Brand Alignment</div>
+                                        <div class="list-item-detail">Association with speed, luxury, innovation, and global prestige</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <div class="highlight-box">
+                                <div class="highlight-title">Sector Leadership</div>
+                                <div class="highlight-text">Technology sector represents the largest commercial investment category in F1 sponsorship, reflecting the sport's innovation positioning and premium audience demographics.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stream 4: Hospitality -->
+            <div class="stream-bubble fade-in" onclick="toggleStream(this)">
+                <div class="stream-header">
+                    <div class="stream-title-section">
+                        <div class="stream-number">04</div>
+                        <h2 class="stream-title">VIP Hospitality</h2>
+                        <p class="stream-subtitle">Premium experiences & executive entertainment</p>
+                    </div>
+                    <div class="stream-metrics">
+                        <div class="stream-revenue">Premium</div>
+                        <div class="stream-percentage">High-margin segment</div>
+                    </div>
+                    <div class="expand-indicator">+</div>
+                </div>
+                <div class="stream-content">
+                    <div class="stream-inner">
+                        <div class="highlight-box">
+                            <div class="highlight-title">Strategic Context</div>
+                            <div class="highlight-text">Small volume, exceptional margins. VIP hospitality serves C-suite executives, investors, and premium sponsors seeking exclusive access and entertainment. Pricing ranges from $5K to $15K+ per person per race weekend.</div>
+                        </div>
+
+                        <div class="content-section">
+                            <h3 class="section-title">Core Products</h3>
+                            <div class="list-simple">
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">Paddock Club</div>
+                                        <div class="list-item-detail">Premium food & beverage · Pit lane access · Team interactions · $5K–$15K+ per person per weekend</div>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">Corporate Hospitality Suites</div>
+                                        <div class="list-item-detail">Trackside private suites for executive entertaining and client relationship management</div>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">QuintEvents Premium Packages</div>
+                                        <div class="list-item-detail">Travel & hospitality experiences (part of Formula One Group)</div>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">Invite-Only Sponsor Events</div>
+                                        <div class="list-item-detail">Exclusive activations for championship partners and stakeholders</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <h3 class="section-title">Use Cases</h3>
+                            <div class="list-simple">
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">CEO & C-Suite Entertainment</div>
+                                        <div class="list-item-detail">Executive relationship building in premium environment</div>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">Investor Relations</div>
+                                        <div class="list-item-detail">High-impact client entertainment and deal cultivation</div>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">Sponsor Activations</div>
+                                        <div class="list-item-detail">Partner hospitality rights and brand experiences</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <div class="highlight-box">
+                                <div class="highlight-title">Expansion Focus</div>
+                                <div class="highlight-text">F1 explicitly positions hospitality and premium experiences as a key growth area, with expansion plans across new race markets and enhanced offerings at existing events.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stream 5: Digital & Licensing -->
+            <div class="stream-bubble fade-in" onclick="toggleStream(this)">
+                <div class="stream-header">
+                    <div class="stream-title-section">
+                        <div class="stream-number">05</div>
+                        <h2 class="stream-title">Digital & Licensing</h2>
+                        <p class="stream-subtitle">Merchandising, gaming & content monetization</p>
+                    </div>
+                    <div class="stream-metrics">
+                        <div class="stream-revenue">Growing</div>
+                        <div class="stream-percentage">Emerging segment</div>
+                    </div>
+                    <div class="expand-indicator">+</div>
+                </div>
+                <div class="stream-content">
+                    <div class="stream-inner">
+                        <div class="highlight-box">
+                            <div class="highlight-title">Strategic Context</div>
+                            <div class="highlight-text">Smaller but rapidly growing revenue stream focused on fan engagement and brand extension. Includes physical merchandise, digital content, gaming partnerships, and licensing deals that extend F1's reach beyond live events.</div>
+                        </div>
+
+                        <div class="content-section">
+                            <h3 class="section-title">Revenue Streams</h3>
+                            <div class="list-simple">
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">Official Merchandise</div>
+                                        <div class="list-item-detail">Trackside retail · E-commerce · Apparel, headwear, collectibles</div>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">Video Games</div>
+                                        <div class="list-item-detail">F1 game series licensing (annual releases with EA Sports)</div>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">Apparel Collaborations</div>
+                                        <div class="list-item-detail">Licensed fashion partnerships and co-branded collections</div>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">Digital Content Monetization</div>
+                                        <div class="list-item-detail">Social media partnerships · Content licensing · Archival footage</div>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">Broadcast Production Services</div>
+                                        <div class="list-item-detail">World feed delivery to broadcasters globally</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <h3 class="section-title">Fan Engagement</h3>
+                            <div class="list-simple">
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">Global Fanbase<a href="https://www.grandprixnews.com/news/f1-fanbase-soars-to-827m-with-us-growth-leading-charge/" target="_blank" class="source-link" title="Grand Prix News Fanbase Data"></a></div>
+                                        <div class="list-item-detail">827 million worldwide · 12% year-over-year growth driven by expanded calendar and digital reach</div>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div>
+                                        <div class="list-item-title">Social & Digital Platforms</div>
+                                        <div class="list-item-detail">Content creation driving brand awareness and sponsor value</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <div class="highlight-box">
+                                <div class="highlight-title">Growth Trajectory</div>
+                                <div class="highlight-text">Digital and licensing revenue is positioned for expansion as F1 leverages its growing global fanbase, particularly in emerging markets and younger demographics attracted through Drive to Survive and social content.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleStream(element) {
+            const isExpanded = element.classList.contains('expanded');
+            
+            // Close all other streams
+            document.querySelectorAll('.stream-bubble').forEach(bubble => {
+                bubble.classList.remove('expanded');
+            });
+            
+            // Toggle current stream
+            if (!isExpanded) {
+                element.classList.add('expanded');
+            }
+        }
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('.stream-bubble').forEach(bubble => {
+            bubble.addEventListener('click', function() {
+                setTimeout(() => {
+                    if (this.classList.contains('expanded')) {
+                        this.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
